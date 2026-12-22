@@ -7,7 +7,7 @@
     <title>PDF Accessibility Remediation Case Study | Allison Clark</title>
     <meta name="description" content="Case study: remediating a section of a Kansas state public health report for PDF accessibility, validated against PDF/UA with PAC and verified by screen reader.">
     <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
-    <link rel="stylesheet" href="../../css/custom.css?v=202610202320">
+    <link rel="stylesheet" href="../../css/custom.css?v=202612151427">
     <style>
         .case-study h2 { font-size: 1.5rem; font-weight: 700; margin: 2.5rem 0 1rem; }
         .case-study h2:first-of-type { margin-top: 0; }
@@ -25,7 +25,7 @@
     <!-- Tailwind CSS, compiled by "npm run build:css" (see tailwind.config.js).
          Keep it last in <head>: it has to load after custom.css and any <style>
          block, the same order the old CDN script used, so the pages look the same. -->
-    <link rel="stylesheet" href="../../css/tailwind.css?v=202610202320">
+    <link rel="stylesheet" href="../../css/tailwind.css?v=202612151427">
 </head>
 <body class="bg-bg text-text">
 
@@ -66,7 +66,7 @@
             <p>
                 This write-up covers two rounds. The first reached a clean Acrobat check. The second came
                 after I had the published file audited at the tag level and found problems that both
-                Acrobat and my first screen reader pass had missed. I corrected them, and I describe both
+                Acrobat and my first screen reader pass had missed. They were then corrected, and I describe both
                 rounds because the second one changed what I would claim about the first.
             </p>
 
@@ -76,7 +76,7 @@
                 of the source returned 260 structure element failures and 417 alternative description
                 warnings, among others. Remediating all 104 pages was not the right use of effort for a
                 portfolio sample, and scoping a representative section is standard practice for remediation
-                work. I selected three pages chosen for variety, so the sample would demonstrate different
+                work. I selected three pages for variety, so the sample would demonstrate different
                 skills rather than repeat one:
             </p>
             <ul>
@@ -90,7 +90,7 @@
                 <li>Adobe Acrobat Pro, for tagging, the Tags panel, and the built-in accessibility check.</li>
                 <li>PAC 2026 (PDF Accessibility Checker, version 26.1), for <abbr title="Portable Document Format/Universal Accessibility">PDF/UA</abbr> conformance validation.</li>
                 <li>NVDA, for screen reader verification of reading order and alternative text.</li>
-                <li>pikepdf and qpdf, command-line PDF libraries used for the second-round tag repairs. I ran Acrobat and PAC myself and reviewed the results.</li>
+                <li>pikepdf and qpdf, command-line PDF libraries used for the second-round tag repairs. The repair scripts were written and run at my direction. I ran Acrobat and PAC myself and reviewed the results.</li>
             </ul>
 
             <h2>What I did</h2>
@@ -132,13 +132,13 @@
                 relying on checker summaries. That found several defects that no automated check reports.
             </p>
             <ul>
-                <li><strong>Table 1 was not one table.</strong> It was split into two tables. Several data rows were tagged as figures carrying the chart alternative text, and the birth-year rows were tagged as artifacts, so a screen reader skipped or mislabeled them. I rebuilt it as a single table with a caption, one header row with column scope, row headers with row scope, and group rows that span all three columns.</li>
-                <li><strong>Confidence intervals read as negative numbers.</strong> The source text has no space after the hyphen, so a range like 4.2 to 7.1 could be announced as "4.2 minus 7.1". I added reading text so each range is announced as "4.2 to 7.1".</li>
-                <li><strong>The real charts were hidden.</strong> Both charts were tagged as artifacts, while the alternative text sat on the table rows. I tagged each chart as a figure with its alternative text, and corrected the first one, which called a line chart a bar chart.</li>
-                <li><strong>Hidden numbers.</strong> The weighted percents for the 2017 to 2022 rows were in the file, but a later shading box painted over them, so sighted readers saw blank cells while screen readers read the values. I redrew them on top.</li>
-                <li><strong>Housekeeping.</strong> Page numbers became artifacts. Seven empty form fields were removed. Duplicate and orphaned link annotations were removed, and the remaining links got descriptive contents. The footnotes were flattened from Note tags into their paragraphs. The root tag changed from Part to Document, and I added bookmarks from the headings.</li>
-                <li><strong>Fonts.</strong> The body text fonts, Arial and Times-Roman, were not embedded. (The chart labels already carried an embedded Arial subset, which I left as it was.) I embedded Liberation Sans and Liberation Serif, open-license fonts with the same character widths, so the layout did not change. The letter shapes differ slightly from Arial.</li>
-                <li><strong>The identifier, last.</strong> Only after the structure was repaired did I add the <abbr title="Portable Document Format/Universal Accessibility">PDF/UA</abbr> identifier to the file's metadata.</li>
+                <li><strong>Table 1 was not one table.</strong> It was split into two tables. Several data rows were tagged as figures carrying the chart alternative text, and the birth-year rows were tagged as artifacts, so a screen reader skipped or mislabeled them. It was rebuilt as a single table with a caption, one header row with column scope, row headers with row scope, and group rows that span all three columns.</li>
+                <li><strong>Confidence intervals read as negative numbers.</strong> The source text has no space after the hyphen, so a range like 4.2 to 7.1 could be announced as "4.2 minus 7.1". Reading text was added so each range is announced as "4.2 to 7.1".</li>
+                <li><strong>The real charts were hidden.</strong> Both charts were tagged as artifacts, while the alternative text sat on the table rows. Each chart was tagged as a figure with its alternative text, and the first one was corrected, which called a line chart a bar chart.</li>
+                <li><strong>Hidden numbers.</strong> The weighted percents for the 2017 to 2022 rows were in the file, but a later shading box painted over them, so sighted readers saw blank cells while screen readers read the values. They were redrawn on top.</li>
+                <li><strong>Housekeeping.</strong> Page numbers became artifacts. Seven empty form fields were removed. Duplicate and orphaned link annotations were removed, and the remaining links got descriptive contents. The footnotes were flattened from Note tags into their paragraphs. The root tag changed from Part to Document, and bookmarks were added from the headings.</li>
+                <li><strong>Fonts.</strong> The body text fonts, Arial and Times-Roman, were not embedded. (The chart labels already carried an embedded Arial subset, which I left as it was.) The file now embeds Liberation Sans and Liberation Serif, open-license fonts with the same character widths, so the layout did not change. The letter shapes differ slightly from Arial.</li>
+                <li><strong>The identifier, last.</strong> Only after the structure was repaired was the <abbr title="Portable Document Format/Universal Accessibility">PDF/UA</abbr> identifier added to the file's metadata.</li>
             </ul>
 
             <h3>Result of the second pass</h3>
@@ -222,7 +222,7 @@
                 and role mapping (3), plus one metadata item. Catching this gap is the point. A remediator
                 who trusts Acrobat alone will ship files that are not actually conformant. The second pass
                 went one step further: PAC and Acrobat both count tags, but neither checks that the right
-                content is inside them, so I also inspected the tag tree directly.
+                content is inside them, so the tag tree was also inspected directly.
             </p>
 
             <h2>Known limitations and professional judgment</h2>
@@ -256,7 +256,7 @@
                 <li>
                     <strong><abbr title="Portable Document Format/Universal Accessibility">PDF/UA</abbr> identifier, added last:</strong> I withheld the identifier in the first
                     round because the file did not yet conform, and stamping a conformance claim onto a
-                    non-conformant file would be improper. I added it only after the structure was repaired
+                    non-conformant file would be improper. It was added only after the structure was repaired
                     and the file had been validated in PAC.
                 </li>
             </ul>
@@ -281,9 +281,7 @@
                     <strong>PAC detailed results:</strong> PAC exports only its summary report. The specific
                     checkpoint failures exist only inside PAC's interactive interface, which does not
                     navigate cleanly with a screen reader. In the first round I could not reach the
-                    detailed failures I needed to target individual structure fixes. In the second round the
-                    detailed results were opened on my computer and each warning was saved to
-                    a text file, which is how I learned about the root tag and bookmark issues.
+                    detailed failures I needed to target individual structure fixes. In the second round the detailed results were opened on my computer, and each warning was read and saved to a text file, which is how I learned about the root tag and bookmark issues.
                 </li>
                 <li>
                     <strong>Locating a small link annotation:</strong> the broken link was roughly eight
@@ -325,7 +323,7 @@
                 <li>Correcting automated tagging errors: artifacts, heading structure, and a broken link.</li>
                 <li>Validating against <abbr title="Portable Document Format/Universal Accessibility">PDF/UA</abbr> with PAC, not just Acrobat, and understanding the difference.</li>
                 <li>Screen reader testing that caught a navigation failure the automated check passed, then correcting it.</li>
-                <li>Auditing my own published work at the tag level, finding defects the checkers and my first screen reader pass missed, and correcting them in the open.</li>
+                <li>Following up on my published work with a tag level audit, finding defects the checkers and my first screen reader pass missed, and correcting them in the open.</li>
                 <li>Distinguishing what document remediation can fix from source-level limitations, and declining to assert conformance until it was earned.</li>
             </ul>
 
